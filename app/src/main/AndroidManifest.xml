@@ -9,7 +9,7 @@
         </activity>
         <service android:name=".AdbTileService"
             android:label="USBデバッグ"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@drawable/ic_tile_usb"
             android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
