@@ -12,3 +12,7 @@ settingsコマンドから扱う。初回にroot許可が必要。
 ツールだけでAPKを作る `build-manual.sh` を使う。署名鍵は
 環境変数 `SIGNING_KEYSTORE` と
 `SIGNING_KEYSTORE_PASSWORD_FILE` で渡す。
+
+GitHub Actionsでもビルドできる。Actionsタブ →「Build」→
+「Run workflow」で、署名済みAPKがReleasesへ添付される
+(署名鍵はリポジトリのSecretsから復元する)。
