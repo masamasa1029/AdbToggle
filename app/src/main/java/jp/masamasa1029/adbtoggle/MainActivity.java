@@ -64,18 +64,21 @@ public class MainActivity extends Activity {
 
     /** 現在の状態をラベルへ表示する。 */
     private void updateStatusLabel() {
-        statusLabel.setText("現在: "
-                + (AdbSetting.isEnabled(getContentResolver()) ? "有効" : "無効"));
+        try {
+            statusLabel.setText("現在: "
+                    + (AdbSetting.isEnabled() ? "有効" : "無効"));
+        } catch (Exception exception) {
+            statusLabel.setText("現在: 取得できない (root許可が必要だよ)");
+        }
     }
 
     /** USBデバッグの有効・無効を反転する。 */
     private void toggleAdb() {
         try {
-            AdbSetting.setEnabled(getContentResolver(),
-                    !AdbSetting.isEnabled(getContentResolver()));
-        } catch (SecurityException exception) {
+            AdbSetting.setEnabled(!AdbSetting.isEnabled());
+        } catch (Exception exception) {
             Toast.makeText(this,
-                    "WRITE_SECURE_SETTINGS権限が未付与だよ。adbで付与してね",
+                    "root許可が必要だよ",
                     Toast.LENGTH_LONG).show();
         }
         updateStatusLabel();

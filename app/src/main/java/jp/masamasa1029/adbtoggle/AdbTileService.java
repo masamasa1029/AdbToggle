@@ -19,11 +19,10 @@ public class AdbTileService extends TileService {
     public void onClick() {
         super.onClick();
         try {
-            AdbSetting.setEnabled(getContentResolver(),
-                    !AdbSetting.isEnabled(getContentResolver()));
-        } catch (SecurityException exception) {
+            AdbSetting.setEnabled(!AdbSetting.isEnabled());
+        } catch (Exception exception) {
             Toast.makeText(this,
-                    "WRITE_SECURE_SETTINGS権限が未付与だよ。adbで付与してね",
+                    "root許可が必要だよ",
                     Toast.LENGTH_LONG).show();
         }
         updateTileState();
@@ -35,7 +34,15 @@ public class AdbTileService extends TileService {
         if (tile == null) {
             return;
         }
-        boolean enabled = AdbSetting.isEnabled(getContentResolver());
+        boolean enabled;
+        try {
+            enabled = AdbSetting.isEnabled();
+        } catch (Exception exception) {
+            tile.setState(Tile.STATE_UNAVAILABLE);
+            tile.setSubtitle("root許可が必要");
+            tile.updateTile();
+            return;
+        }
         tile.setState(enabled ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
         tile.setSubtitle(enabled ? "有効" : "無効");
         tile.updateTile();
